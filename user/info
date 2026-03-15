@@ -1,0 +1,122 @@
+5th Feb 2026 Task ( DEADLINE : 13/02/26 before 12:30PM)
+
+Create a simple PHP-based E-Commerce System using OOPs, read products data from file and store in MySQL database.
+When a user lands on the website, display a cookie consent popup with Accept and Reject options.
+Initially, every visitor should be treated as a “Guest user” until login or signup else if already logged in, manage it with cookies.
+The dashboard should display Login, Signup, Category list, Cart button, and Orders button.
+Display product categories and show products when a category is selected and when a user clicks adds product to the cart, store the cart in session/cookie (if cookies are rejected/accepted).
+The Cart page should display selected products and include a Checkout button and when it is clicked, redirect guest users to the Login page( if not logged in yet ) else show a Delivery Address form and a Pay button in checkout page.
+After successful payment, save the cart as checkout's order in the database with date and time.
+Provide an Orders page that displays Order Status, Product Names, Time of Purchase and checkout id (same as that of cartId).
+
+
+
+
+
+Note:
+
+HOW SESSION WORK?
+WHY WE CALL "SESSION" AS "SESSION COOKIE"?
+
+👉 Is session cookie a session OR a cookie?
+
+The real answer is:
+✅ It is BOTH — a cookie used to manage a session.
+
+Let me explain clearly.
+✅ What is a Session Cookie (PHPSESSID)
+
+When you write:
+session_start();
+
+
+PHP automatically does TWO things:
+🟢 1. Creates a SESSION on the server
+
+Example:
+PHP creates data like:
+Session ID = abc123xyz
+
+And stores data on server:
+/tmp/sess_abc123xyz
+
+Inside this file:
+$_SESSION['cart']
+$_SESSION['user']
+$_SESSION['login']
+
+
+👉 This data stays on the server.
+🟢 2. Sends a COOKIE to the browser
+
+Browser receives:
+PHPSESSID = abc123xyz
+
+This is called:
+👉 Session Cookie
+✅ Why do we need this cookie?
+Because HTTP is stateless.
+Every request is new.
+So PHP needs a way to know:
+👉 Which user is sending request?
+
+So:
+Browser sends PHPSESSID cookie
+        ↓
+Server reads session id
+        ↓
+Loads correct session data
+
+✅ Simple Real Life Example
+
+Think like this:
+Session = Locker
+Server has locker with your stuff.
+Session Cookie = Locker Key
+Browser holds key:
+
+PHPSESSID
+
+Without key:
+👉 server cannot find your locker.
+🔥 Important difference
+SESSION
+✅ Stored on server
+✅ Contains actual data
+
+Example:
+$_SESSION['cart']
+
+COOKIE
+✅ Stored in browser
+✅ Only contains session ID
+
+Example:
+PHPSESSID=abc123
+
+🧠 Why your cart works without clicking Accept/Reject
+Because:
+session_start();
+
+already creates:
+
+👉 session on server
+👉 session cookie in browser
+
+So cart stored in session works automatically.
+
+🚀 Ultra simple summary
+SESSION = data storage on server
+COOKIE = small file in browser
+
+SESSION COOKIE = cookie that stores session id
+
+If you want, I can also explain (VERY IMPORTANT for your project):
+
+🔥 Difference between:
+session cookie
+normal cookie (setcookie())
+persistent cookie
+temporary cookie
+
+This will make your cookie consent system crystal clear 👍.

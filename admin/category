@@ -1,0 +1,73 @@
+INSERT INTO categories (category_id, parent_id, category_name) VALUES
+(1, NULL, 'Electronics'),
+(2, NULL, 'Clothings'),
+(3, NULL, 'Home Appliances'),
+(4, NULL, 'Books'),
+(5, NULL, 'Shoes'),
+
+(6, 1, 'Mobiles'),
+(7, 1, 'Computers'),
+
+(8, 6, 'Android Phones'),
+(9, 7, 'Dell Inspiron Laptop'),
+
+(10, 2, 'Men''s Fashion'),
+(11, 2, 'Women''s Fashion'),
+
+(12, 3, 'Kitchen'),
+
+(13, 4, 'Fiction Books'),
+(14, 4, 'TextBooks'),
+(15, 4, 'Indian Language Books'),
+(16, 4, 'Audible Audiobooks'),
+
+(17, 5, 'Sneakers'),
+
+(18, 17, 'Running Sneakers'),
+(19, 17, 'Basketball Sneakers');
+
+
+INSERT INTO products (product_name, price, product_image, category_id, created_at) VALUES
+
+-- Android Phones (category_id = 8)
+('OnePlus 12', 69999, 'oneplus12.jpg', 8, NOW()),
+('Samsung S23', 74999, 's23.jpg', 8, NOW()),
+('Samsung S24', 84999, 's24.jpg', 8, NOW()),
+('Samsung Phone', 19999, 'samsung phone.jpg', 8, NOW()),
+('iPhone 14', 79999, 'iphone14.jpg', 8, NOW()),
+('iPhone 15', 89999, '15.jpg', 8, NOW()),
+('iPhone 15 Pro', 129999, '15pro.jpg', 8, NOW()),
+
+-- Computers (category_id = 9)
+('Dell Inspiron Laptop', 55999, 'dell.jpg', 9, NOW()),
+('HP Laptop', 52999, 'hp.jpg', 9, NOW()),
+
+-- Men's Fashion (category_id = 10)
+('Men Casual T-Shirt', 799, 'mentshirt1.jpg', 10, NOW()),
+('Men Stylish T-Shirt', 899, 'mentshirt2.jpg', 10, NOW()),
+('Men Slim Fit Jeans', 1599, 'menjeans1.jpg', 10, NOW()),
+('Men Blue Jeans', 1799, 'menjeans2.jpg', 10, NOW()),
+
+-- Women's Fashion (category_id = 11)
+('Women Summer Dress', 1999, 'women dress.jpg', 11, NOW()),
+('Ladies Handbag', 2499, 'handbag.jpg', 11, NOW()),
+
+-- Kitchen (category_id = 12)
+('Mixer Grinder', 3499, 'mixer.jpg', 12, NOW()),
+('Cookware Set', 2999, 'cookware.jpg', 12, NOW()),
+
+-- Fiction Books (category_id = 13)
+('Harry Potter Book 1', 499, 'harrypotter1.png', 13, NOW()),
+('Harry Potter Book 2', 499, 'harrypotter2.png', 13, NOW()),
+
+-- Hindi Books (category_id = 15)
+('Hindi Novel 1', 299, 'hindinovel1.jpg', 15, NOW()),
+('Hindi Novel 2', 299, 'hindinovel2.jpg', 15, NOW()),
+
+-- TextBooks (category_id = 14)
+('Mathematics Book', 599, 'math.jpg', 14, NOW()),
+
+-- Extra products
+('Dog Food Pack', 999, 'dogfood.jpg', 12, NOW()),
+('Cat Toy', 199, 'cattoy.jpg', 12, NOW()),
+('Editorial Book', 399, 'editorial.jpg', 13, NOW());

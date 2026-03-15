@@ -1,0 +1,66 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  overflow: hidden; /* prevent body scroll */
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden; /* critical */
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* critical */
+}
+
+/* =========================
+   CONTENT
+========================= */
+.content {
+  flex: 1;                 /* fill available space */
+  padding: 25px;
+  background: #f4f6f9;
+  overflow-y: auto;        /* scroll only content */
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  background: #fff;
+  padding: 22px 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  margin-bottom: 25px;
+
+  
+}
+
+.card h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.card p {
+  font-size: 14px;
+  color: #666;
+}
+
+

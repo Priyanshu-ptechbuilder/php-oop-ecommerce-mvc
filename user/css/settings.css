@@ -1,0 +1,113 @@
+
+/* this of profile page for full sidebar and header alignment */
+
+
+
+
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+}
+
+/* ===== LAYOUT ===== */
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 25px;
+}
+
+/* ===== PROFILE BOX ===== */
+.profile-box {
+  max-width: 600px;
+  margin: 0 auto; /* center horizontally */
+  background: #ffffff;
+  padding: 30px 35px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== PROFILE HEADING ===== */
+.profile-box h2 {
+  margin-bottom: 25px;
+  text-align: center;
+  color: #333;
+}
+
+/* ===== PROFILE ROWS ===== */
+.profile-box .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
+.profile-box .row:last-child {
+  border-bottom: none;
+}
+
+.profile-box strong {
+  color: #555;
+}
+
+.profile-box span {
+  color: #222;
+}
+
+/* ===== HR ===== */
+.profile-box hr {
+  margin: 25px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+
+
+
+
+
+
+
+/*  this is for eye button  */
+.password-wrapper {
+    position: relative;
+    /* width: 100%; */
+}
+
+.password-wrapper input {
+    /* width: 100%; */
+    padding: 10px 40px 10px 10px; /* space for eye */
+    box-sizing: border-box;
+}
+
+.eye {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+}
+
+.eye:hover {
+    color: #000;
+}

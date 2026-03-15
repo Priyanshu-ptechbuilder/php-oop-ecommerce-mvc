@@ -1,0 +1,64 @@
+
+/* if we use that sidebar code inside the cat-header */
+  
+/* for that category button   */
+.category-wrapper {
+    position: relative;
+}
+
+ /* main dropdown  */
+
+.dropdown {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:white;
+    border:1px solid #ccc;
+}
+
+ /* show main category list  */
+
+.dropdown-btn:hover + .dropdown,
+.dropdown:hover {
+    display:block;
+}
+
+ /* base menu  */
+
+.dropdown ul {
+    list-style:none;
+    padding:0;
+    margin:0;
+    min-width:220px;
+}
+
+.dropdown li {
+    position:relative;
+}
+
+.dropdown li a {
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:black;
+}
+
+/* hide child menus  */
+
+.dropdown li ul {
+    display:none;
+    position:absolute;
+    top:0;
+    left:100%;  
+ /* SIDE OPEN */
+    background:white;
+    border:1px solid #ccc;
+}
+
+/* show child on hover */
+
+.dropdown li:hover > ul {
+    display:block;
+}
+

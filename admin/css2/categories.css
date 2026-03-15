@@ -1,0 +1,121 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  overflow: hidden; /* prevent body scroll */
+}
+
+
+/* =========================
+CONTAINER
+========================= */
+
+.container{
+    padding: 25px;
+}
+
+/* =========================
+TABLE SCROLL
+========================= */
+
+.table-container{
+    max-height:500px;
+    overflow-y:auto;
+    overflow-x:auto;
+    background:#fff;
+    border-radius:8px;
+}
+
+thead th{
+    position: sticky;
+    top: 0;
+    background:#f7f8fc;
+    z-index:2;
+}
+
+/* =========================
+FORM
+========================= */
+
+form label{
+    font-weight: 600;
+    color:#333;
+}
+
+form input,
+form select{
+    width: 100%;
+    padding:10px;
+    margin-top:6px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    outline:none;
+}
+
+form input:focus,
+form select:focus{
+    border-color:#4a6cf7;
+}
+
+/* =========================
+BUTTON
+========================= */
+
+button{
+    padding:10px 18px;
+    border:none;
+    background:#4a6cf7;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+button:hover{
+    background:#3655d1;
+}
+
+/* =========================
+TABLE
+========================= */
+
+table{
+    width:100%;
+    border-collapse: collapse;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+}
+
+th{
+    background:#f7f8fc;
+    font-weight:600;
+}
+
+tr:hover{
+    background:#f9fafc;
+}
+
+/* =========================
+LINK ACTIONS
+========================= */
+
+a{
+    color:#4a6cf7;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}

@@ -1,0 +1,161 @@
+MariaDB [oop_ecommerce]> desc activity_logs;
++-------------+-------------+------+-----+---------------------+----------------+
+| Field       | Type        | Null | Key | Default             | Extra          |
++-------------+-------------+------+-----+---------------------+----------------+
+| log_id      | int(11)     | NO   | PRI | NULL                | auto_increment |
+| user_id     | int(11)     | YES  |     | NULL                |                |
+| action_type | varchar(50) | YES  |     | NULL                |                |
+| table_name  | varchar(50) | YES  |     | NULL                |                |
+| record_id   | int(11)     | YES  |     | NULL                |                |
+| description | text        | YES  |     | NULL                |                |
+| created_at  | timestamp   | NO   |     | current_timestamp() |                |
++-------------+-------------+------+-----+---------------------+----------------+
+
+MariaDB [oop_ecommerce]> desc cart;
++------------+-----------+------+-----+---------------------+----------------+
+| Field      | Type      | Null | Key | Default             | Extra          |
++------------+-----------+------+-----+---------------------+----------------+
+| cart_id    | int(11)   | NO   | PRI | NULL                | auto_increment |
+| user_id    | int(11)   | NO   | MUL | NULL                |                |
+| product_id | int(11)   | NO   | MUL | NULL                |                |
+| quantity   | int(11)   | YES  |     | 1                   |                |
+| created_at | timestamp | NO   |     | current_timestamp() |                |
++------------+-----------+------+-----+---------------------+----------------+
+5 rows in set (0.033 sec)
+
+MariaDB [oop_ecommerce]> desc categories;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| category_id   | int(11)      | NO   | PRI | NULL    | auto_increment |
+| parent_id     | int(11)      | YES  | MUL | NULL    |                |
+| category_name | varchar(100) | NO   |     | NULL    |                |
++---------------+--------------+------+-----+---------+----------------+
+3 rows in set (0.037 sec)
+
+
+MariaDB [oop_ecommerce]> desc order_items;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| id            | int(11)       | NO   | PRI | NULL    | auto_increment |
+| order_id      | int(11)       | NO   | MUL | NULL    |                |
+| product_id    | int(11)       | YES  |     | NULL    |                |
+| product_name  | varchar(255)  | YES  |     | NULL    |                |
+| price         | decimal(10,2) | YES  |     | NULL    |                |
+| quantity      | int(11)       | YES  |     | NULL    |                |
+| product_image | varchar(50)   | NO   |     | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+7 rows in set (0.034 sec)
+
+MariaDB [oop_ecommerce]> desc orders;
++------------------+-------------+------+-----+---------------------+----------------+
+| Field            | Type        | Null | Key | Default             | Extra          |
++------------------+-------------+------+-----+---------------------+----------------+
+| order_id         | int(11)     | NO   | PRI | NULL                | auto_increment |
+| user_id          | int(11)     | NO   | MUL | NULL                |                |
+| delivery_address | text        | YES  |     | NULL                |                |
+| order_status     | varchar(50) | YES  |     | paid                |                |
+| created_at       | timestamp   | NO   |     | current_timestamp() |                |
+| payment_method   | varchar(55) | NO   |     | NULL                |                |
++------------------+-------------+------+-----+---------------------+----------------+
+6 rows in set (0.025 sec)
+
+MariaDB [oop_ecommerce]> desc products
+    -> ;
++---------------+---------------+------+-----+---------------------+----------------+
+| Field         | Type          | Null | Key | Default             | Extra          |
++---------------+---------------+------+-----+---------------------+----------------+
+| product_id    | int(11)       | NO   | PRI | NULL                | auto_increment |
+| product_name  | varchar(255)  | NO   |     | NULL                |                |
+| price         | decimal(10,2) | NO   |     | NULL                |                |
+| product_image | varchar(255)  | YES  |     | NULL                |                |
+| category_id   | int(11)       | NO   | MUL | NULL                |                |
+| created_at    | timestamp     | NO   |     | current_timestamp() |                |
++---------------+---------------+------+-----+---------------------+----------------+
+6 rows in set (0.031 sec)
+
+MariaDB [oop_ecommerce]> desc users;
++----------------+----------------------+------+-----+---------------------+----------------+
+| Field          | Type                 | Null | Key | Default             | Extra          |
++----------------+----------------------+------+-----+---------------------+----------------+
+| user_id        | int(11)              | NO   | PRI | NULL                | auto_increment |
+| name           | varchar(100)         | NO   |     | NULL                |                |
+| email          | varchar(150)         | NO   | UNI | NULL                |                |
+| role           | enum('admin','user') | YES  |     | user                |                |
+| phone          | varchar(15)          | YES  |     | NULL                |                |
+| created_at     | timestamp            | NO   |     | current_timestamp() |                |
+| password       | varchar(225)         | NO   |     | NULL                |                |
+| remember_token | varchar(255)         | YES  |     | NULL                |                |
++----------------+----------------------+------+-----+---------------------+----------------+
+8 rows in set (0.037 sec)
+
+
+
+
+
+
+MariaDB [oop_ecommerce]> select * from categories;
++-------------+-----------+-----------------------+
+| category_id | parent_id | category_name         |
++-------------+-----------+-----------------------+
+|           1 |      NULL | Electronics           |
+|           2 |      NULL | Clothings             |
+|           3 |      NULL | Home Appliances       |
+|           4 |      NULL | Books                 |
+|           5 |      NULL | Shoes                 |
+|           6 |         1 | Mobiles               |
+|           7 |         1 | Computers             |
+|           8 |         6 | Android Phones        |
+|           9 |         7 | Dell Inspiron Laptop  |
+|          10 |         2 | Men's Fashion         |
+|          11 |         2 | Women's Fashion       |
+|          12 |         3 | Kitchen               |
+|          13 |         4 | Fiction Books         |
+|          14 |         4 | TextBooks             |
+|          15 |         4 | Indian Language Books |
+|          16 |         4 | Audible Audiobooks    |
+|          18 |        55 | Running Sneakers      |
+|          55 |        56 | Sneakers              |
+|          56 |         5 | bata                  |
+|          61 |        55 | basketball sneakers   |
++-------------+-----------+-----------------------+
+20 rows in set (0.000 sec)
+
+MariaDB [oop_ecommerce]> select * from products;
++------------+--------------------------+----------+---------------------------------+-------------+---------------------+
+| product_id | product_name             | price    | product_image                   | category_id | created_at          |
++------------+--------------------------+----------+---------------------------------+-------------+---------------------+
+|         44 | OnePlus 12               | 69999.00 | image/oneplus12.jpg             |           8 | 2026-03-07 18:00:53 |
+|         45 | Xiaomi Redmi Note 13     | 19999.00 | image/redmi_note13.jpg          |           8 | 2026-03-07 18:00:53 |
+|         46 | Dell Inspiron 15 3511    | 55999.00 | image/dell_inspiron15.jpg       |           9 | 2026-03-07 18:00:53 |
+|         47 | Dell Inspiron 14 5420    | 62999.00 | image/dell_inspiron14.jpg       |           9 | 2026-03-07 18:00:53 |
+|         48 | Men Casual T-Shirt       |   799.00 | image/men_tshirt.jpg            |          10 | 2026-03-07 18:00:53 |
+|         49 | Men Slim Fit Jeans       |  1599.00 | image/men_jeans.jpg             |          10 | 2026-03-07 18:00:53 |
+|         50 | Women Summer Dress       |  1999.00 | image/women_dress.jpg           |          11 | 2026-03-07 18:00:53 |
+|         51 | Women Kurti              |  1299.00 | image/women_kurti.jpg           |          11 | 2026-03-07 18:00:53 |
+|         52 | Prestige Pressure Cooker |  2499.00 | image/pressure_cooker.jpg       |          12 | 2026-03-07 18:00:53 |
+|         53 | Philips Mixer Grinder    |  3499.00 | image/mixer_grinder.jpg         |          12 | 2026-03-07 18:00:53 |
+|         54 | The Alchemist            |   399.00 | image/alchemist.jpg             |          13 | 2026-03-07 18:00:53 |
+|         65 | Alphavet A Capsule       |   100.00 | https://via.placeholder.com/150 |           1 | 2026-03-07 19:10:49 |
+|         66 | Alphavet B Syrup         |   120.00 | https://via.placeholder.com/150 |           1 | 2026-03-07 19:10:49 |
+|         67 | Alphavet C Injection     |   150.00 | https://via.placeholder.com/150 |           2 | 2026-03-07 19:10:49 |
+|         68 | Alphavet D Tablet        |   180.00 | https://via.placeholder.com/150 |           2 | 2026-03-07 19:10:49 |
+|         69 | Alphavet E Powder        |   200.00 | https://via.placeholder.com/150 |           3 | 2026-03-07 19:10:49 |
+|         70 | gtre                     |  3443.00 |                                 |           3 | 2026-03-07 19:22:06 |
++------------+--------------------------+----------+---------------------------------+-------------+---------------------+
+17 rows in set (0.001 sec)
+
+
+MariaDB [oop_ecommerce]> select * from users;
++---------+--------+------------------+-------+------------+---------------------+--------------------------------------------------------------+----------------+
+| user_id | name   | email            | role  | phone      | created_at          | password                                                     | remember_token |
++---------+--------+------------------+-------+------------+---------------------+--------------------------------------------------------------+----------------+
+|       1 | prince | prince@gmail.com | user  | 9131111111 | 2026-02-14 14:18:45 | $2y$10$ZE4/2AgmT7ZXQkd7zTFtkO.J9cCW87EoOyapZryw7vYv8kSHnC3MW | NULL           |
+|       2 | reena  | reena@gmail.com  | user  | NULL       | 2026-02-14 14:51:01 | $2y$10$HJe8o.ob6YUksD7Q8ih.au0NwQhF1VECHt2qOfl7Hs/ZxWYPWmZ7C | NULL           |
+|       4 | sankar | sankar@gmail.com | user  | NULL       | 2026-02-17 16:24:40 | $2y$10$XGEM/sFpgkA2Rfo8kX8Z7e1vsuQWPkrQf0IihKoA1bfi9tZocqi8a | NULL           |
+|       5 | nishil | n@gmail.com      | user  | NULL       | 2026-02-18 17:57:19 | $2y$10$5BANw/l2vcvdHIPfXwFUF.kxcKMmxbOCyufpq58JwICxP0rRx09LK | NULL           |
+|       6 | nishil | n1@gmail.com     | user  | NULL       | 2026-02-18 17:58:36 | $2y$10$H2DJVPqpMLVkmj2mKNDvP.nw000cLk2RUBKdsDmtFKWvxqDGPZbvy | NULL           |
+|       7 | admin  | admin@gmail.com  | admin | NULL       | 2026-03-05 10:09:48 | $2y$10$p0KLuaAayKySD5wp0OM1BO.JiJVHv3JuQpe5iMXj4CNU1gIj7K/7C | NULL           |
++---------+--------+------------------+-------+------------+---------------------+--------------------------------------------------------------+----------------+
+6 rows in set (0.000 sec)

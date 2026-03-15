@@ -1,0 +1,157 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  overflow: hidden; /* prevent body scroll */
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden; /* critical */
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* critical */
+}
+
+
+
+
+/* ===== TITLE ===== */
+
+h2 {
+    margin: 20px 0;
+    font-size: 26px;
+}
+
+/* ===== TABLE ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background: #2c3e50;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+/* hover effect */
+
+tr:hover {
+    background: #f9fbfd;
+}
+
+/* ===== IMAGE ===== */
+
+td img {
+    border-radius: 6px;
+}
+
+/* ===== INPUT ===== */
+
+input[type="number"] {
+    width: 70px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    padding: 6px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+button[name="update_qty"] {
+    background: #3498db;
+    color: white;
+}
+
+button[name="update_qty"]:hover {
+    background: #2980b9;
+}
+
+button[name="remove"] {
+    background: #e74c3c;
+    color: white;
+}
+
+button[name="remove"]:hover {
+    background: #c0392b;
+}
+
+/* ===== TOTAL SECTION ===== */
+
+h3 {
+    margin-top: 20px;
+    text-align: right;
+    font-size: 22px;
+}
+
+
+
+
+
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    th {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    td {
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        padding: 8px;
+    }
+
+}
+
+
+
+

@@ -1,0 +1,75 @@
+/* =========================
+   CATEGORY NAVBAR
+========================= */
+
+.cat_header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 0 25px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* category links */
+
+.cat_header a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.cat_header a:hover {
+    background: #e2e8f0;
+    color: #2563eb;
+}
+
+/* =========================
+   DROPDOWN CATEGORY
+========================= */
+
+.category-wrapper {
+    position: relative;
+}
+
+/* dropdown menu */
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    min-width: 220px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* dropdown list */
+
+.dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dropdown li a {
+    display: block;
+    padding: 10px 14px;
+    color: #1e293b;
+}
+
+.dropdown li a:hover {
+    background: #f1f5f9;
+}
+
+/* show dropdown */
+
+.category-wrapper:hover .dropdown {
+    display: block;
+}

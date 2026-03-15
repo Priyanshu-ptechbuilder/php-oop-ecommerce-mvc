@@ -1,0 +1,75 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  overflow: hidden; /* prevent body scroll */
+}
+
+
+.container{
+    padding:25px;
+}
+
+
+/* =========================
+TABLE SCROLL
+========================= */
+
+.table-container{
+    max-height:500px;
+    overflow-y:auto;
+    overflow-x:auto;
+    background:#fff;
+    border-radius:8px;
+}
+
+thead th{
+    position:sticky;
+    top:0;
+    background:#f7f8fc;
+    z-index:1;
+}
+/* =========================
+TABLE
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    background:#f7f8fc;
+    font-weight:600;
+}
+
+tr:hover{
+    background:#f9fafc;
+}
+
+/* =========================
+DELETE BUTTON
+========================= */
+
+a{
+    color:#e74c3c;
+    text-decoration:none;
+    font-weight:500;
+}
+
+a:hover{
+    text-decoration:underline;
+}
